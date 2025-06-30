@@ -311,7 +311,15 @@ def create_audio_button(text, voice_type="exorcist", key_suffix="default"):
 
     config = voice_config.get(voice_type)
     button_key = f"{voice_type}_btn_{key_suffix}"
-    button_label = f"{config['icon']} Play {voice_type.title()} Voice"
+    
+    # Simplified button labels
+    button_labels = {
+        "exorcist": f"{config['icon']} Exorcist",
+        "exorcist_apprentice": f"{config['icon']} Exorcist Apprentice", 
+        "demon": f"{config['icon']} LLMs Demon",
+        "oracle": f"{config['icon']} Oracle"
+    }
+    button_label = button_labels.get(voice_type, f"{config['icon']} {voice_type.title()}")
 
     if st.button(button_label, key=button_key):
         api_key = os.getenv("ELEVENLABS_API_KEY", "")
