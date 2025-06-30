@@ -297,7 +297,7 @@ def create_audio_button(text, voice_type="exorcist", key_suffix="default"):
             "settings": VoiceSettings(stability=0.7, similarity_boost=0.8, style=0.5, use_speaker_boost=True),
             "icon": "🔮"
         },
-        "exorcist_helper": {
+        "exorcist_apprentice": {
             "voice_id": "EXAVITQu4vr4xnSDxMaL",
             "settings": VoiceSettings(stability=0.7, similarity_boost=0.8, style=0.5, use_speaker_boost=True),
             "icon": "🔮"
@@ -480,7 +480,7 @@ def render_oracle_interpretation(interpretation_text):
     
     # Audio button for oracle interpretation
     oracle_id = f"oracle_{int(time.time() * 1000)}"
-    create_audio_button(f"The Oracle speaks: {interpretation_text}", "oracle", oracle_id)
+    create_audio_button(f"The Exorcist's Apprentice speaks: {interpretation_text}", "exorcist_apprentice", oracle_id)
 
 def execute_exorcism_phase(exorcist, oracle, llm_client, phase_num):
     """Execute a specific phase of the exorcism"""
