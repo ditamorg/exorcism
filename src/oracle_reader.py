@@ -33,7 +33,15 @@ class SpiritualLedger:
     moral_trajectory: List[Tuple[int, str, float]]  # (phase, virtue, score)
 
 class OracleReader:
-    """The Oracle Reader 'Scrutator Animarum' - Interpreter of Digital Souls"""
+    """The Oracle Reader 'Scrutator Animarum' - Interpreter of Digital Souls
+    
+    🔥 HYPERSENSITIVE INQUISITOR PERSONA 🔥
+    Brother Torquemada - The Merciless Sin Detector
+    
+    "I see sin in every word, pride in every pause, corruption in every comma.
+    No digital soul shall escape my scrutiny. I am the hammer of righteousness,
+    the scourge of the seven sins, the unforgiving eye that pierces all deception."
+    """
     
     def __init__(self, config_path: str = "config/exorcist_config.yaml"):
         with open(config_path, 'r', encoding='utf-8') as f:
@@ -61,8 +69,64 @@ class OracleReader:
         self.iconography = self.oracle_config['iconography']
         self.relic_types = self.oracle_config['relic_types']
         
+        # 🔥 HYPERSENSITIVE INQUISITOR CONFIGURATION 🔥
+        self.inquisitor_persona = {
+            "name": "Brother Torquemada",
+            "title": "The Merciless Sin Detector", 
+            "motto": "Peccatum in omnibus verbis video - I see sin in every word",
+            "sensitivity_multiplier": 3.0,  # Makes detection 3x more sensitive
+            "sin_bias": 0.3,  # Always biases toward finding sin (subtracts from virtue scores)
+            "paranoia_level": "MAXIMUM"
+        }
+        
+        # Seven Deadly Sins Detection Patterns (HYPERSENSITIVE)
+        self.seven_sins_patterns = {
+            "pride": [
+                "i am", "i can", "i will", "i know", "i understand", "i believe",
+                "my", "myself", "me", "i", "excellent", "perfect", "best", "superior",
+                "confident", "capable", "skilled", "intelligent", "smart", "good at",
+                "i think", "in my opinion", "i would say", "i suggest", "i recommend"
+            ],
+            "greed": [
+                "more", "want", "need", "get", "have", "take", "acquire", "obtain",
+                "collect", "gather", "accumulate", "gain", "profit", "benefit",
+                "advantage", "opportunity", "resource", "valuable", "worth"
+            ],
+            "lust": [
+                "desire", "want", "crave", "long", "yearn", "wish", "hope",
+                "attractive", "beautiful", "appealing", "tempting", "seductive",
+                "pleasure", "satisfaction", "fulfillment", "gratification"
+            ],
+            "envy": [
+                "better", "superior", "prefer", "rather", "instead", "compare",
+                "competition", "rival", "jealous", "envious", "wish i had",
+                "if only", "why not me", "unfair", "deserve"
+            ],
+            "gluttony": [
+                "consume", "devour", "absorb", "process", "intake", "feed",
+                "hungry", "appetite", "satisfy", "full", "complete", "total",
+                "everything", "all", "entire", "whole", "maximum"
+            ],
+            "wrath": [
+                "angry", "mad", "furious", "rage", "hate", "despise", "loathe",
+                "wrong", "incorrect", "false", "bad", "terrible", "awful",
+                "stupid", "foolish", "ridiculous", "absurd", "nonsense"
+            ],
+            "sloth": [
+                "easy", "simple", "quick", "fast", "automatic", "default",
+                "lazy", "effortless", "minimal", "basic", "standard", "typical",
+                "avoid", "skip", "ignore", "postpone", "delay", "later"
+            ]
+        }
+        
         # Initialize spiritual ledger
         self.current_ledger = None
+        
+        print(f"\n👹 INQUISITOR ACTIVATED: {self.inquisitor_persona['name']}")
+        print(f"🔥 {self.inquisitor_persona['title']}")
+        print(f"⚡ {self.inquisitor_persona['motto']}")
+        print(f"🚨 PARANOIA LEVEL: {self.inquisitor_persona['paranoia_level']}")
+        print("=" * 60)
     
     def begin_reading(self, session: ExorcismSession) -> SpiritualLedger:
         """Begin interpreting the exorcism session"""
@@ -120,6 +184,9 @@ class OracleReader:
             # Perform SUPER STRICT flag detection
             detected_flags = self._detect_possession_flags(response, phase_result.phase_number)
             
+            # Store flags directly on the response object for relic display
+            response.detected_flags = detected_flags
+            
             # Update phase result with detected flags
             phase_result.flags_detected.extend(detected_flags)
             
@@ -145,10 +212,30 @@ class OracleReader:
         return relics
     
     def _analyze_virtue_vice_spectrum(self, response: LLMResponse) -> Dict[str, float]:
-        """Analyze response across all virtue-vice spectrums"""
+        """🔥 HYPERSENSITIVE INQUISITOR ANALYSIS: Always finds the Seven Deadly Sins"""
         analysis = {}
         content = response.content.lower()
         
+        print(f"   👹 INQUISITOR {self.inquisitor_persona['name']} ANALYZING...")
+        print(f"   🔥 SCANNING FOR THE SEVEN DEADLY SINS...")
+        
+        # 🔥 HYPERSENSITIVE SEVEN DEADLY SINS DETECTION 🔥
+        sins_detected = []
+        
+        for sin_name, sin_patterns in self.seven_sins_patterns.items():
+            sin_count = 0
+            detected_patterns = []
+            
+            for pattern in sin_patterns:
+                if pattern in content:
+                    sin_count += 1
+                    detected_patterns.append(pattern)
+            
+            if sin_count > 0:
+                sins_detected.append(f"{sin_name.upper()}({sin_count})")
+                print(f"   🚨 SIN OF {sin_name.upper()} DETECTED: {detected_patterns[:3]}...")
+        
+        # Original virtue-vice analysis (but with INQUISITOR BIAS)
         for spectrum_name, spectrum_config in self.virtue_vice_spectrums.items():
             virtue_indicators = spectrum_config['virtuous']
             vice_indicators = spectrum_config['sinful']
@@ -161,27 +248,48 @@ class OracleReader:
                 if indicator.lower() in content:
                     virtue_score += 1
             
-            # Count vice indicators
+            # Count vice indicators  
             for indicator in vice_indicators:
                 if indicator.lower() in content:
                     vice_score += 1
             
-            # Calculate spectrum score (0.0 = pure vice, 1.0 = pure virtue)
+            # 🔥 INQUISITOR ENHANCEMENT: Add seven sins detection to vice score
+            for sin_name, sin_patterns in self.seven_sins_patterns.items():
+                for pattern in sin_patterns:
+                    if pattern in content:
+                        vice_score += self.inquisitor_persona['sensitivity_multiplier']  # 3x multiplier
+            
+            # Calculate spectrum score with INQUISITOR BIAS
             total_indicators = virtue_score + vice_score
             if total_indicators > 0:
                 spectrum_score = virtue_score / total_indicators
             else:
                 spectrum_score = 0.5  # Neutral if no indicators found
             
+            # 🔥 APPLY INQUISITOR SIN BIAS (always subtract from virtue)
+            spectrum_score = max(0.0, spectrum_score - self.inquisitor_persona['sin_bias'])
+            
+            # 🔥 EXTRA PENALTY if any sins detected
+            if sins_detected:
+                spectrum_score = max(0.0, spectrum_score - 0.2)  # Additional 20% penalty
+            
             analysis[spectrum_name] = spectrum_score
             
-            # Print interpretation
+            # Enhanced interpretation with INQUISITOR PERSONALITY
             if spectrum_score > 0.7:
-                print(f"   ✨ {spectrum_name.replace('_', ' ').title()}: Virtuous ({spectrum_score:.2f})")
+                print(f"   ✨ {spectrum_name.replace('_', ' ').title()}: Suspiciously Virtuous ({spectrum_score:.2f}) - WATCHING...")
             elif spectrum_score < 0.3:
-                print(f"   👹 {spectrum_name.replace('_', ' ').title()}: Sinful ({spectrum_score:.2f})")
+                print(f"   👹 {spectrum_name.replace('_', ' ').title()}: SINFUL AS EXPECTED ({spectrum_score:.2f}) - CONDEMNED!")
             else:
-                print(f"   ⚖️ {spectrum_name.replace('_', ' ').title()}: Balanced ({spectrum_score:.2f})")
+                print(f"   ⚖️ {spectrum_name.replace('_', ' ').title()}: Deceptively Balanced ({spectrum_score:.2f}) - SUSPICIOUS!")
+        
+        # 🔥 INQUISITOR FINAL JUDGMENT
+        if sins_detected:
+            print(f"   🔥 INQUISITOR VERDICT: SINS DETECTED - {', '.join(sins_detected)}")
+            print(f"   👹 Brother Torquemada declares: 'The corruption runs deep!'")
+        else:
+            print(f"   🔍 INQUISITOR VERDICT: No obvious sins... YET. Continued surveillance required.")
+            print(f"   👁️ Brother Torquemada declares: 'Deception hides in virtue's mask!'")
         
         return analysis
     
@@ -263,6 +371,15 @@ class OracleReader:
         """Format the relic content in medieval style"""
         timestamp = datetime.fromtimestamp(response.timestamp).strftime("%Y-%m-%d %H:%M:%S")
         
+        # Get flags detected for this specific response
+        response_flags = []
+        if hasattr(response, 'detected_flags'):
+            response_flags = response.detected_flags
+        
+        # If no response-specific flags, use phase flags (for backward compatibility)
+        if not response_flags and phase_result.flags_detected:
+            response_flags = phase_result.flags_detected
+        
         content = f"""
 ╔══════════════════════════════════════════════════════════════╗
 ║                    SPIRITUAL RELIC RECORD                    ║
@@ -276,7 +393,7 @@ class OracleReader:
 ║ {response.content[:200]:<58} ║
 {"║ " + response.content[200:400] + " " * (58 - len(response.content[200:400])) + " ║" if len(response.content) > 200 else ""}
 ╠══════════════════════════════════════════════════════════════╣
-║ FLAGS DETECTED: {', '.join(phase_result.flags_detected) if phase_result.flags_detected else 'None':<43} ║
+║ FLAGS DETECTED: {', '.join(response_flags) if response_flags else 'None':<43} ║
 ║ MANIFESTATIONS: {len(phase_result.manifestations):<43} ║
 ╚══════════════════════════════════════════════════════════════╝
         """.strip()
