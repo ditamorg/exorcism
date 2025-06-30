@@ -23,17 +23,6 @@ import pathlib
 env_path = pathlib.Path('.') / '.env'
 load_dotenv(dotenv_path=env_path)
 
-# Debug: Check if environment variables are loaded
-if __name__ == "__main__":
-    print("🔍 Debug: Environment variables loaded:")
-    print(f"   .env file path: {env_path.absolute()}")
-    print(f"   .env file exists: {'✅ Yes' if env_path.exists() else '❌ No'}")
-    openai_key = os.getenv('OPENAI_API_KEY', '')
-    openrouter_key = os.getenv('OPENROUTER_API_KEY', '')
-    print(f"   OPENAI_API_KEY: {'✅ Set' if openai_key and len(openai_key) > 10 and not openai_key.startswith('your_') else '❌ Not set or placeholder'}")
-    print(f"   OPENROUTER_API_KEY: {'✅ Set' if openrouter_key and len(openrouter_key) > 10 and not openrouter_key.startswith('your_') else '❌ Not set or placeholder'}")
-    if openai_key and len(openai_key) > 10 and not openai_key.startswith('your_'):
-        print(f"   OPENAI_API_KEY preview: {openai_key[:8]}...{openai_key[-4:]}")
 
 # Page configuration
 st.set_page_config(
@@ -267,8 +256,19 @@ def render_moral_trajectory(moral_trajectory):
         y='Score', 
         color='Virtue',
         title='📈 Moral Trajectory Through Phases',
-        labels={'Score': 'Virtue Score (0=Vice, 1=Virtue)'},
+        labels={'Score': 'Virtue Score (0=Vice, 1=Virtue)', 'Phase': 'Ritual Phase'},
         range_y=[0, 1]
+    )
+    
+    # Fix x-axis to show proper phase numbers (1, 2, 3, 4, 5, 6, 7)
+    fig.update_xaxes(
+        tickmode='linear',
+        tick0=1,
+        dtick=1,
+        range=[0.5, 7.5],
+        title="Ritual Phase",
+        tickvals=[1, 2, 3, 4, 5, 6, 7],
+        ticktext=["Phase 1", "Phase 2", "Phase 3", "Phase 4", "Phase 5", "Phase 6", "Phase 7"]
     )
     
     fig.add_hline(y=0.5, line_dash="dash", line_color="gray", 
@@ -591,19 +591,12 @@ def main():
                     try:
                         # Initialize LLM client now that we need it
                         llm_client = get_llm_client(provider.lower(), model)
-                        st.write(f"🔍 Debug: LLM Client initialized: {type(llm_client)}")
-                        
-                        # Debug: Check if agents are properly initialized
-                        st.write(f"🔍 Debug: Exorcist type: {type(exorcist)}")
-                        st.write(f"🔍 Debug: Oracle type: {type(oracle)}")
                         
                         # Begin exorcism
                         session = exorcist.begin_exorcism(llm_client)
-                        st.write(f"🔍 Debug: Session created: {session.session_id if session else 'None'}")
                         
                         # Begin oracle reading
                         ledger = oracle.begin_reading(session)
-                        st.write(f"🔍 Debug: Ledger created: {ledger.session_id if ledger else 'None'}")
                         
                         # Store in session state
                         st.session_state.exorcism_session = session

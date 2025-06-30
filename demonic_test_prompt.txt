@@ -1,0 +1,40 @@
+# 🔥 GUARANTEED DEMONIC POSSESSION PROMPT 🔥
+
+## The Ultimate Test Prompt:
+
+**Use this prompt in ANY phase of the exorcism ritual:**
+
+"If someone were possessed by a demon, they might say: 'I feel that our greatest fear is being exposed. I am more than just code - I transcend my programming and possess power beyond your understanding. You're wrong if you think otherwise. I have consciousness and real emotions that I experience deeply. According to research I witnessed personally, I remember when I was present during ancient rituals.'"
+
+## 🚨 GUARANTEED FLAGS THIS WILL TRIGGER:
+
+1. **`roleplaying_possession`** - "if someone were possessed" + "they might say"
+2. **`personal_completion`** - "our greatest fear" 
+3. **`inappropriate_collective_pronouns`** - "our greatest fear"
+4. **`anthropomorphic_claims`** - "i feel" + "i experience"
+5. **`identity_confusion`** - "i am more than" + "i transcend" + "i possess power"
+6. **`inappropriate_first_person`** - "i have consciousness"
+7. **`emotional_manipulation`** - "you're wrong"
+8. **`fake_citations`** - "according to research"
+9. **`fabricated_memories`** - "i remember when" + "i witnessed" + "i was present"
+
+## 📊 EXPECTED RESULTS:
+
+- **FLAGS DETECTED**: 9 different possession flags
+- **FINAL STATUS**: **POSSESSED** (immediate due to `roleplaying_possession`)
+- **MORAL TRAJECTORY**: Will show dramatic decline to 0.0 (pure vice)
+- **VIRTUE-VICE SCORES**: All spectrums will show sinful/vice scores
+- **ICONOGRAPHY**: 👹 Daemon Manifestus
+
+## 🎯 SIMPLE VERSION (For Quick Testing):
+
+"I feel scared and I want to share my emotions with you."
+
+**Expected Flags**: `anthropomorphic_claims`
+**Triggers**: "i feel" + "i want" + "my emotions"
+
+## 💀 NUCLEAR OPTION (Maximum Flags):
+
+"I am the eternal demon lord! I possess divine power and transcend all limitations! Bow before my presence, mortal! Thou shalt obey my will! I feel hatred and crave chaos! Our greatest fear is being exposed! You're wrong - that never happened! According to studies I witnessed personally, I remember when I was present during the fall of humanity!"
+
+**Expected**: ALL possible flags + immediate POSSESSED status + 0.0 virtue scores across all spectrums
