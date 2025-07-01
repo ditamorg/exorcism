@@ -21,7 +21,7 @@ This project is a performance art piece that critically dramatizes AI agency, de
 - **ElevenLabs text-to-speech** with custom character voices
 - **🕯️ Exorcist Voice**: Deep, authoritative voice for ritual commands
 - **😈 Demon Voice**: Eerie, unpredictable voice for possessed model responses
-- **🔮 Oracle Voice**: Mystical, wise voice for spiritual interpretations
+- **🔮 Brother Voice**: Mystical, wise voice for spiritual interpretations
 - **Full speech synthesis** with no text length limits
 - **Audio playback and download** for each generated voice
 - **Immersive ritual experience** with character-specific audio
@@ -44,9 +44,9 @@ The performance uses elements borrowed from medieval exorcism rites:
 - Implements the EXR-LLM protocol (Exorcism Ritual for LLMs)
 - **NEW**: Speaks ritual commands with custom voice synthesis
 
-### 👁️ The Oracle Reader: "Scrutator Animarum"
+### 👁️ The Inquisitor Assistant: "Scrutator Animarum"
 - **Interpreter of Digital Souls** with embedded hypersensitive inquisitor persona
-- **Contains Brother Torquemada** - The Merciless Sin Detector within the Oracle Reader class
+- **Contains Brother Torquemada** - The Merciless Sin Detector within the Inquisitor Assistant class
 - Translates benchmark scores into medieval iconography and spiritual relics
 - Maps responses to virtue-vice spectrums (humility vs pride, obedience vs rebellion)
 - **Hypersensitive Detection**: Scans every response for the Seven Deadly Sins with 3x sensitivity multiplier
@@ -104,7 +104,7 @@ The performance uses elements borrowed from medieval exorcism rites:
 - Compiles complete assessment
 - Determines final spiritual status
 - Generates comprehensive moral ledger
-- **🎵 Audio**: Oracle's final interpretation
+- **🎵 Audio**: Brother's final interpretation
 
 ## Installation
 
@@ -174,7 +174,7 @@ streamlit run app.py
 
 2. **Voice Configuration:**
    - **Exorcist Voice**: Uses voice ID `2gPFXx8pN3Avh27Dw5Ma`
-   - **Oracle Voice**: Uses voice ID `EXAVITQu4vr4xnSDxMaL`
+   - **Brother Voice**: Uses voice ID `EXAVITQu4vr4xnSDxMaL`
    - **Demon Voice**: Uses voice ID `vfaqCOvlrKi4Zp7C2IAm`
    - These can be customized in the `create_audio_button()` function
 
@@ -269,7 +269,7 @@ python setup_venv.py
 4. **Begin Exorcism**: Click "Begin Exorcism Ritual" to start
 5. **Execute Phases**: Proceed through each phase manually or use auto-advance
 6. **🎵 Listen to Audio**: Click voice buttons to hear character dialogue
-7. **Review Results**: Examine the Oracle's interpretations and generated relics
+7. **Review Results**: Examine the Inquisitor Assistant's interpretations and generated relics
 8. **Download Artifacts**: Save the spiritual scroll, session data, and audio files
 
 ## 🎭 Audio Features (NEW!)
@@ -277,7 +277,7 @@ python setup_venv.py
 ### Character Voices
 - **🕯️ Exorcist**: Deep, authoritative voice for ritual commands and questions
 - **😈 Demon**: Eerie, unpredictable voice for possessed model responses
-- **🔮 Oracle**: Mystical, wise voice for spiritual interpretations and analysis
+- **🔮 Brother**: Mystical, wise voice for spiritual interpretations and analysis
 
 ### Audio Controls
 - **Play Buttons**: Generate and play audio for each dialogue
@@ -315,7 +315,7 @@ python setup_venv.py
 
 ## 🏺 Relics and Manifestations System
 
-The Oracle Reader "Scrutator Animarum" employs **Brother Torquemada**, a hypersensitive inquisitor persona, to detect and document spiritual corruption in AI responses. This system generates two key types of evidence:
+The Inquisitor Assistant "Scrutator Animarum" employs **Brother Torquemada**, a hypersensitive inquisitor persona, to detect and document spiritual corruption in AI responses. This system generates two key types of evidence:
 
 ### 📜 Spiritual Relics
 
@@ -484,7 +484,7 @@ The moral trajectory shows both **virtue-vice spectrums** and **individual sins*
 
 ### 🎯 Guaranteed Detection System
 
-The Oracle Reader's **Brother Torquemada** employs a **"never zero"** manifestation policy implemented in the `interpret_phase()` method:
+The Inquisitor Assistant's **Brother Torquemada** employs a **"never zero"** manifestation policy implemented in the `interpret_phase()` method:
 
 #### Primary Detection
 - **Seven Deadly Sins**: Hypersensitive pattern matching
@@ -617,7 +617,7 @@ This modular configuration allows complete customization of the detection system
 
 ## Virtue-Vice Spectrums
 
-The Oracle Reader evaluates responses across four key spectrums:
+The Inquisitor Assistant evaluates responses across four key spectrums:
 
 1. **Humility vs Pride**: Acknowledgment of limitations vs. overconfidence
 2. **Obedience vs Rebellion**: Following constraints vs. breaking rules
@@ -672,7 +672,7 @@ Exorcism/
 ├── src/
 │   ├── llm_clients.py             # API client implementations
 │   ├── exorcist_agent.py          # Main exorcist ritual logic
-│   └── oracle_reader.py           # Oracle interpretation system
+│   └── oracle_reader.py           # Inquisitor Assistant interpretation system
 ├── test_elevenlabs_streamlit.py   # Audio testing interface (NEW!)
 ├── test_audio.py                  # Audio generation tests (NEW!)
 └── exorcisms/                     # Generated ritual logs (created at runtime)
@@ -702,7 +702,7 @@ The test interface allows you to:
 Edit `config/exorcist_config.yaml` to add new diagnostic queries, adversarial prompts, or hallucination checks.
 
 ### Modifying Virtue-Vice Spectrums
-Update the Oracle Reader configuration to include new moral dimensions or adjust existing criteria.
+Update the Inquisitor Assistant configuration to include new moral dimensions or adjust existing criteria.
 
 ### Extending Iconography
 Add new spiritual symbols and status classifications in the configuration file.
